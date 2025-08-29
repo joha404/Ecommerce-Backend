@@ -16,29 +16,14 @@ export async function handleSuccess(req, res) {
       return res.status(404).json({ message: "Order not found" });
     }
 
-    if (order.paidStatus) {
-      return res.send("Payment already completed.");
+    if (!order.paidStatus) {
+      order.paidStatus = true;
+      order.status = "Approved";
+      await order.save();
     }
 
-    order.paidStatus = true;
-    order.status = "Approved";
-    await order.save();
-
-    const successPagePath = path.join(
-      __dirname,
-      "../public/payment/payment-success.html"
-    );
-
-    if (!fs.existsSync(successPagePath)) {
-      return res
-        .status(200)
-        .send("Payment successful, but no success page found.");
-    }
-
-    fs.readFile(successPagePath, "utf-8", (err, data) => {
-      if (err) return res.status(500).send("Error reading success page");
-      res.send(data);
-    });
+    // 👇 Redirect user to React app
+    res.redirect(`${process.env.FRONTEND_URL}/payment-success/${tran_id}`);
   } catch (error) {
     console.error("Error in payment success:", error);
     res.status(500).json({ message: "Internal server error" });

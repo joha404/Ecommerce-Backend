@@ -47,7 +47,7 @@ export async function initiatePayment(req, res) {
       currency: "BDT",
       tran_id,
 
-      success_url: `${process.env.BASE_URL}/payment/success/${tran_id}`,
+      success_url: `${process.env.BASE_URL}/api/payment/success/${tran_id}`,
       fail_url: `${process.env.BASE_URL}/api/payment/fail`,
       cancel_url: `${process.env.BASE_URL}/api/payment/cancel`,
       ipn_url: `${process.env.BASE_URL}/api/payment/ipn`,
