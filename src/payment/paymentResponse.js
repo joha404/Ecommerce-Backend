@@ -22,8 +22,8 @@ export async function handleSuccess(req, res) {
       await order.save();
     }
 
-    // 👇 Redirect user to React app
-    res.redirect(`${process.env.FRONTEND_URL}/payment-success/${tran_id}`);
+    // ✅ Redirect user to frontend React route
+    res.redirect(`http://localhost:5173/api/payment/success/${tran_id}`);
   } catch (error) {
     console.error("Error in payment success:", error);
     res.status(500).json({ message: "Internal server error" });
