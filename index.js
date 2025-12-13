@@ -30,6 +30,7 @@ DBConnect().catch((err) => {
 
 const allowedOrigins = [
   "https://ecom-front-end-gsal.vercel.app",
+  "https://collage-project-front-end.netlify.app",
   "http://localhost:5173",
 ];
 app.use(
